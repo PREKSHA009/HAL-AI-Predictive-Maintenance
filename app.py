@@ -164,8 +164,6 @@ def load_dataset(subset: str):
     # RUL file corresponds to engine IDs in order
     rul_df = rul_df.copy()
     rul_df["unit_number"] = range(1, len(rul_df) + 1)
-The generated app.py contains runtime bugs. Fix all syntax errors, indentation errors, pandas errors, and Streamlit runtime errors. Run static validation on the complete application and regenerate only the corrected app.py.
-    # Merge last cycle with final RUL
     test_rul_df = max_test_cycles.merge(rul_df, on="unit_number")
 
     # Calculate total failure cycle
@@ -563,7 +561,7 @@ with tab3:
 
         # Test set predictions
         st.subheader("Test Set Predictions")
-        X_test, meta_test = create_windowed_prediction(test_df, pred_features, window_size=30, is_test=True)
+        X_test, meta_test = create_windowed_prediction(test_df, pred_features, window_size=30 )
 
         if len(X_test) > 0:
             test_preds = {}
