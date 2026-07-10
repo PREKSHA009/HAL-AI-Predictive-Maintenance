@@ -30,3 +30,6 @@ models/*.joblib
 
 # Temporary files
 *.tmp
+# Ignore trained models
+models/
+*.joblib
