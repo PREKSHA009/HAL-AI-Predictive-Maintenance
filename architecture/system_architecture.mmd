@@ -1,0 +1,69 @@
+graph TB
+    subgraph Data_Layer["Data Layer"]
+        NASA["NASA C-MAPSS Dataset<br/>FD001-FD004"]
+        RAW["Raw Sensor Data<br/>21 Sensors + 3 Op Settings"]
+        NASA --> RAW
+    end
+
+    subgraph Preprocessing["Preprocessing Module"]
+        LOAD["Data Loading<br/>CSV Parsing"]
+        CLEAN["Feature Selection<br/>Remove 9 Low-Variance Sensors"]
+        RUL["RUL Computation<br/>Piecewise Linear, Cap=130"]
+        SCALE["Normalization<br/>Z-Score StandardScaler"]
+        LOAD --> CLEAN --> RUL --> SCALE
+    end
+
+    subgraph Feature_Eng["Feature Engineering Module"]
+        WINDOW["Sliding Window<br/>Size=30 Cycles"]
+        EMA["EMA Features<br/>span=10"]
+        ROLL["Rolling Statistics<br/>Mean + Std, window=30"]
+        DELTA["Delta Features<br/>First-order Differences"]
+        WINDOW --> EMA --> ROLL --> DELTA
+        FLAT["Feature Vector<br/>75 Features per Window"]
+        EMA --> FLAT
+        ROLL --> FLAT
+        DELTA --> FLAT
+    end
+
+    subgraph Models["Model Training Module"]
+        RF["Random Forest<br/>200 trees, depth=20"]
+        XGB["XGBoost<br/>300 estimators<br/>Early Stopping"]
+        SVR["Support Vector Regression<br/>RBF Kernel, C=100"]
+        SCALE --> RF
+        FLAT --> RF
+        SCALE --> XGB
+        FLAT --> XGB
+        SCALE --> SVR
+        FLAT --> SVR
+    end
+
+    subgraph Evaluation["Evaluation Module"]
+        VAL["Validation Split<br/>80/20 Engine-Based"]
+        RMSE["RMSE / MAE / R²"]
+        NASA_SCORE["NASA PHM08 Score<br/>Asymmetric Penalty"]
+        COMPARE["Model Comparison<br/>Bar Charts"]
+        RF --> VAL --> RMSE --> NASA_SCORE --> COMPARE
+        XGB --> VAL
+        SVR --> VAL
+    end
+
+    subgraph Deploy["Deployment Module"]
+        SAVE["Model Serialization<br/>Joblib"]
+        PREDICT["RUL Prediction<br/>on New Engine Data"]
+        STREAMLIT["Streamlit Dashboard<br/>Interactive Visualization"]
+        SAVE --> PREDICT --> STREAMLIT
+    end
+
+    RAW --> LOAD
+    SCALE --> WINDOW
+    COMPARE --> SAVE
+
+    classDef data fill:#1a3a5c,stroke:#00b4d8,color:#fff
+    classDef process fill:#0d2137,stroke:#00b4d8,color:#fff
+    classDef model fill:#0a4f6e,stroke:#00b4d8,color:#fff
+    classDef output fill:#162d50,stroke:#00b4d8,color:#fff
+
+    class NASA,RAW data
+    class LOAD,CLEAN,RUL,SCALE,WINDOW,EMA,ROLL,DELTA process
+    class RF,XGB,SVR model
+    class VAL,RMSE,NASA_SCORE,COMPARE,SAVE,PREDICT,STREAMLIT,FLAT output

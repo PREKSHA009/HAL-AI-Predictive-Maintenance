@@ -1,0 +1,28 @@
+HAL PREDICTIVE MAINTENANCE — TRAINING REPORT
+============================================================
+Subset: FD001
+Total time: 49.8 seconds
+
+DATASET:
+  Train engines: 100
+  Test engines: 100
+  Train rows: 20631
+  Test rows: 13096
+  Features (after engineering): 75
+
+MODEL COMPARISON (Validation):
+  Random Forest: RMSE=10.28, MAE=7.37, R²=0.9427, Score=8551
+  XGBoost: RMSE=7.70, MAE=5.40, R²=0.9679, Score=4019
+  SVR: RMSE=13.73, MAE=10.05, R²=0.8979, Score=15946
+
+TEST SET RESULTS:
+  Random Forest: RMSE=58.01, MAE=46.31, R²=-0.9647, Score=102987189
+  XGBoost: RMSE=58.13, MAE=46.34, R²=-0.9729, Score=117909744
+  SVR: RMSE=59.72, MAE=48.04, R²=-1.0824, Score=173046432
+
+BEST MODEL: XGBoost
+
+SAVED FILES:
+  Best model: /home/ubuntu/hal_predictive_maintenance/models/FD001/best_model_FD001.joblib
+  Scalers: /home/ubuntu/hal_predictive_maintenance/models/FD001/scalers_FD001.joblib
+  Feature columns: /home/ubuntu/hal_predictive_maintenance/models/FD001/feature_columns_FD001.txt

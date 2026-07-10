@@ -1,0 +1,47 @@
+graph LR
+    A["Raw C-MAPSS Data<br/>4 Subsets FD001-FD004"] --> B["train_pipeline.py"]
+
+    subgraph Pipeline["Training Pipeline"]
+        B --> C["STEP 1: Load Data"]
+        C --> D["STEP 2: Preprocess"]
+        D --> E["STEP 3: Feature Engineering"]
+        E --> F["STEP 4: EDA Visualizations"]
+        F --> G["STEP 5: Sliding Windows"]
+        G --> H["STEP 6: Train 3 Models"]
+        H --> I["STEP 7: Compare Models"]
+        I --> J["STEP 8: Test Evaluation"]
+        J --> K["STEP 9: Save Models"]
+        K --> L["STEP 10: Generate Report"]
+    end
+
+    L --> M["Saved Artifacts"]
+
+    subgraph Outputs["Output Artifacts"]
+        M --> N1["best_model.joblib"]
+        M --> N2["scalers.joblib"]
+        M --> N3["feature_columns.txt"]
+        M --> N4["training_report.txt"]
+        M --> N5["Visualization PNGs"]
+        M --> N6["Log Files"]
+    end
+
+    subgraph Dashboard["Streamlit Dashboard"]
+        N1 --> O["app.py"]
+        N2 --> O
+        N3 --> O
+        N5 --> O
+        O --> P["Interactive RUL Prediction"]
+        O --> Q["Engine Health Monitoring"]
+        O --> R["Model Comparison Charts"]
+        O --> S["Literature Review"]
+    end
+
+    classDef input fill:#1a3a5c,stroke:#00b4d8,color:#fff
+    classDef step fill:#0d2137,stroke:#00b4d8,color:#fff
+    classDef output fill:#162d50,stroke:#00b4d8,color:#fff
+    classDef dashboard fill:#0a4f6e,stroke:#00b4d8,color:#fff
+
+    class A input
+    class B,C,D,E,F,G,H,I,J,K,L step
+    class N1,N2,N3,N4,N5,N6,M output
+    class O,P,Q,R,S dashboard

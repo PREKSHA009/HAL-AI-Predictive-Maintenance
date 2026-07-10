@@ -1,0 +1,252 @@
+LITERATURE REVIEW RESEARCH NOTES - C-MAPSS RUL PREDICTION
+===========================================================
+
+Paper 1: Wang et al. (2023) - "Remaining Useful Life Prediction of Aircraft Turbofan Engine Based on Random Forest Feature Selection and Multi-Layer Perceptron"
+- Published: Applied Sciences, MDPI, Vol.13 No.12, June 2023
+- Cited by: 63
+- Dataset: C-MAPSS FD001-FD004
+- Aircraft Component: Turbofan Engine (HPC Degradation, Fan Degradation)
+- AI Algorithm: Random Forest (feature selection) + Bayes-optimized MLP
+- Features Used: 14 selected sensors (from 21), exponential smoothing (coefficient 0.1), min-max normalization
+- Data Preprocessing: RF feature importance ranking, exponential smoothing, min-max normalization, piecewise RUL capping at 130
+- Evaluation Metrics: RMSE, R², MAE, NASASCORE
+- Results: Best RMSE on FD001=9.35, FD002=14.18, FD003=13.48, FD004=16.82; R² close to 1 for FD001/FD003
+- Advantages: RF provides interpretable feature selection; Bayes optimization finds optimal MLP structure; probability density function for uncertainty quantification
+- Limitations: MLP requires careful tuning; performance degrades on multi-condition datasets (FD002/FD004)
+- Research Gap: Limited generalization across operating conditions
+- Future Scope: Ensemble of multiple models; transfer learning across datasets
+
+Paper 2: Asif et al. (2022) - "A Deep Learning Model for Remaining Useful Life Prediction of Aircraft Turbofan Engine on C-MAPSS Dataset"
+- Published: IEEE Access, Vol.10, 2022
+- Cited by: 145
+- Dataset: C-MAPSS FD001, FD003
+- Aircraft Component: Turbofan Engine (HPC Degradation)
+- AI Algorithm: LSTM with improved piecewise linear degradation model
+- Features Used: Selected sensors based on monotonic trend analysis, z-score normalization
+- Data Preprocessing: Piecewise linear degradation model, sliding window, z-score normalization
+- Evaluation Metrics: RMSE, MAE, NASASCORE
+- Results: RMSE=16.34 (FD001), RMSE=16.96 (FD003)
+- Advantages: Improved piecewise linear degradation model for better RUL target labels; LSTM captures temporal dependencies
+- Limitations: LSTM computational cost; requires significant training data
+- Research Gap: Not tested on FD002/FD004; no ensemble approach
+- Future Scope: Hybrid models combining CNN and LSTM; attention mechanisms
+
+Paper 3: Elsherif et al. (2025) - "A deep learning-based prognostic approach for predicting turbofan engine degradation and remaining useful life"
+- Published: Scientific Reports (Nature), Vol.15, July 2025
+- Cited by: 41
+- Dataset: C-MAPSS FD001, FD003
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: CAELSTM (Convolutional Autoencoder + Attention-based LSTM)
+- Features Used: Raw sensor data + convolutional autoencoder extracted features
+- Data Preprocessing: Piecewise linear degradation model, sliding window, normalization
+- Evaluation Metrics: RMSE, MAE, NASASCORE, F1
+- Results: RMSE=14.44 (FD001), RMSE=13.40 (FD003); MAE=10.49, 10.68; Score=282.38, 264.47
+- Advantages: Autoencoder extracts hierarchical features; attention mechanism focuses on relevant sequence parts
+- Limitations: Deep model requires extensive training; not validated on FD002/FD004
+- Research Gap: Computational efficiency for real-time deployment
+- Future Scope: Transfer learning, model compression for edge deployment
+
+Paper 4: Özcan (2025) - "Interpretable ensemble remaining useful life prediction enables dynamic maintenance scheduling for aircraft engines"
+- Published: Scientific Reports (Nature), Vol.15, Nov 2025
+- Cited by: 10
+- Dataset: C-MAPSS FD001-FD004
+- Aircraft Component: Turbofan Engine (HPC + Fan Degradation)
+- AI Algorithm: LightGBM + CatBoost + Gradient Boosting ensemble + dynamic maintenance scheduler
+- Features Used: Selected sensors, exponential moving average, z-score normalization
+- Data Preprocessing: Exponential smoothing, z-score normalization, piecewise RUL capping at 130
+- Evaluation Metrics: RMSE, R², MSE, NASASCORE, SHAP values
+- Results: FD001: RMSE=6.62, Score=2951; FD003: RMSE=9.71, Score=10370; FD001 R²=0.9904
+- Advantages: Ensemble approach improves accuracy and stability; SHAP-based interpretability; dynamic maintenance scheduling
+- Limitations: Threshold (τ=15) is fixed and illustrative; results benchmark-specific
+- Research Gap: Validation needed on real fleet data; alternative risk-aware policies
+- Future Scope: Real-world deployment; alternative maintenance policies
+
+Paper 5: Yıldırım et al. (2025) - "Linear Methods for Predictive Maintenance: The Case of NASA C-MAPSS Datasets"
+- Published: Applied Sciences, MDPI, Vol.15 No.18, 2025
+- Cited by: 14
+- Dataset: C-MAPSS FD001-FD004
+- Aircraft Component: Turbofan Engine (HPC Degradation)
+- AI Algorithm: Linear Discriminant Analysis (LDA) + Linear Regression + Autoregressive model
+- Features Used: Selected sensors (removed constant ones), distance-based features from LDA hyperplanes
+- Data Preprocessing: LDA-based classification into nominal/warning/failure regions, sensor selection
+- Evaluation Metrics: RMSE, MAE, NASASCORE, classification accuracy
+- Results: Competitive with deep learning on single-condition datasets; R²=0.88-0.94
+- Advantages: Computational efficiency; interpretability; suitable for real-time deployment
+- Limitations: Less effective on multi-condition datasets; linear assumptions may not capture all degradation patterns
+- Research Gap: Extension to multi-modal sensor data; integration with deep learning
+- Future Scope: Hybrid linear-deep learning approaches; multi-modal sensor fusion
+
+Paper 6: Li et al. (2018) - "Remaining useful life estimation using long short-term memory deep learning"
+- Published: IEEE International Conference on PHM, 2018
+- Cited by: ~500+
+- Dataset: C-MAPSS FD001-FD004
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: LSTM deep learning
+- Features Used: All 21 sensors, z-score normalization
+- Data Preprocessing: Z-score normalization, sliding window, piecewise RUL target
+- Evaluation Metrics: RMSE, NASASCORE
+- Results: RMSE=14.27 (FD001), RMSE=22.48 (FD002), RMSE=19.02 (FD003), RMSE=27.89 (FD004)
+- Advantages: Captures temporal dependencies; no manual feature engineering required
+- Limitations: High computational cost; requires large training data
+- Research Gap: Integration with feature selection; real-time deployment challenges
+- Future Scope: Attention mechanisms; transfer learning
+
+Paper 7: Li et al. (2017) - "Remaining useful life estimation in prognostics using deep convolution neural networks"
+- Published: Reliability Engineering & System Safety, Vol.168, Dec 2017
+- Cited by: ~800+
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: Deep CNN with dropout
+- Features Used: Raw sensor data, time window approach
+- Data Preprocessing: Time window, normalization, no manual feature engineering
+- Evaluation Metrics: RMSE, NASASCORE
+- Results: RMSE=16.34 (FD001), competitive with state-of-the-art
+- Advantages: No prior expertise required; automatic feature extraction; dropout prevents overfitting
+- Limitations: Fixed receptive field; may miss long-range dependencies
+- Research Gap: Combining with recurrent architectures for temporal modeling
+- Future Scope: CNN-LSTM hybrid; attention mechanisms
+
+Paper 8: Zheng et al. (2024) - "Prediction of the remaining useful lifetime of turbofan aircraft engines using machine learning: A comparative study"
+- Published: IEEE, 2024
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: LSTM, CNN, CNN-LSTM, Random Forest comparison
+- Features Used: All sensors, sliding window
+- Data Preprocessing: Normalization, sliding window, piecewise RUL
+- Evaluation Metrics: RMSE, NASASCORE
+- Results: LSTM and CNN-LSTM surpassed other methods; lower score indicates superior RUL estimation
+- Advantages: Comprehensive comparison of multiple architectures
+- Limitations: Limited to specific preprocessing approach
+- Research Gap: Ensemble methods; explainability
+- Future Scope: Attention mechanisms; ensemble learning
+
+Paper 9: Ghoneim et al. (2025) - "Remaining useful life prediction for turbofan engines using an attention-based data-driven deep-learning approach"
+- Published: PeerJ Computer Science, Dec 2025
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: DAB-LSTM (Dual Attention Block LSTM) with TPE hyperparameter optimization
+- Features Used: Selected sensors, piecewise linear degradation
+- Data Preprocessing: Piecewise linear degradation, adaptive attention, z-score normalization
+- Evaluation Metrics: RMSE, MAE, NASASCORE
+- Results: Improved accuracy over competing approaches
+- Advantages: Dual attention mechanism; TPE optimization; captures complex temporal dependencies
+- Limitations: Complex architecture; training time
+- Research Gap: Real-time deployment feasibility
+- Future Scope: Model compression; transfer learning
+
+Paper 10: Matuszczak et al. (2021) - "Predictive modelling of turbofan engine components condition using machine and deep learning methods"
+- Published: Eksploatacja i Niezawodność, Vol.23, 2021
+- Cited by: 22
+- Dataset: C-MAPSS FD001
+- Aircraft Component: Turbofan Engine (HPC Degradation)
+- AI Algorithm: SVM, Random Forest, Ridge Regression, Neural Networks comparison
+- Features Used: Selected sensors, sliding window
+- Data Preprocessing: Normalization, sliding window
+- Evaluation Metrics: NASASCORE, RMSE
+- Results: SVM regressor scored 1.76, RF scored 2.71, Ridge Regression scored 2.84
+- Advantages: Comprehensive comparison of classical ML methods; SVM showed best performance
+- Limitations: Limited to FD001; no deep learning comparison
+- Research Gap: Multi-condition datasets; ensemble approaches
+- Future Scope: Deep learning comparison; feature selection optimization
+
+Paper 11: Omer et al. (2024) - "Machine Learning Regression Models for Turbofan Engines: A Comparative Study on Remaining Useful Life Prediction"
+- Published: ASME Turbo Expo, 2024
+- Dataset: C-MAPSS FD001-FD004
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: LightGBM, CatBoost, Random Forest comparison
+- Features Used: Selected sensors, statistical features
+- Data Preprocessing: Feature selection, normalization, sliding window
+- Evaluation Metrics: RMSE, MAE, R², NASASCORE
+- Results: LightGBM and CatBoost performed well for complex predictive tasks in PHM
+- Advantages: Modern gradient boosting comparison; good interpretability
+- Limitations: Limited deep learning comparison
+- Research Gap: Ensemble of ML and DL models
+- Future Scope: Hybrid ML-DL approaches
+
+Paper 12: Azyus (2022) - "Interpretable ensemble remaining useful life prediction..."
+- Published: JCSTS, 2022
+- Cited by: 20
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: Random Forest, SVM, LSTM comparison
+- Features Used: All sensors, sliding window
+- Data Preprocessing: Normalization, sliding window
+- Evaluation Metrics: RMSE, NASASCORE
+- Results: Classification and regression algorithms compared; RF showed good performance
+- Advantages: Interpretable models; comparison of multiple approaches
+- Limitations: Limited scope
+- Research Gap: Attention mechanisms; transfer learning
+- Future Scope: Deep learning integration
+
+Paper 13: Jung et al. (2025) - "A Framework for an ML-Based Predictive Turbofan Engine Health Model"
+- Published: Aerospace, MDPI, Vol.12 No.8, 2025
+- Cited by: 3
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: SVR, Random Forest, Linear Regression
+- Features Used: EHM data, selected sensors
+- Data Preprocessing: Feature selection, normalization
+- Evaluation Metrics: RMSE, MAE, R²
+- Results: SVMR and RF performed well among nonlinear regression algorithms
+- Advantages: Framework for predictive health modeling; comparison of multiple approaches
+- Limitations: Limited to specific datasets
+- Research Gap: Deep learning comparison; real-time deployment
+- Future Scope: Ensemble methods; transfer learning
+
+Paper 14: Özcan (2026) - "Predictive maintenance in aircraft engine maintenance using the C-MAPSS dataset"
+- Published: AI EDAM, Cambridge University Press, 2026
+- Cited by: 2
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: LightGBM, CatBoost (classification-based PdM)
+- Features Used: Selected sensors
+- Data Preprocessing: Normalization, feature selection
+- Evaluation Metrics: Classification metrics, NASASCORE
+- Results: Classification-based approach with modern boosted ensembles
+- Advantages: Classification framework for maintenance decisions; modern ensembles
+- Limitations: Classification vs regression trade-off
+- Research Gap: Combined classification-regression framework
+- Future Scope: Unified framework; cost-aware scheduling
+
+Paper 15: Elsherif (2024) - "Few-shot RUL prediction for engines based on CNN-GRU model"
+- Published: Scientific Reports, Vol.14, July 2024
+- Dataset: C-MAPSS
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: CNN-GRU hybrid model
+- Features Used: Raw sensor data
+- Data Preprocessing: Normalization, sliding window
+- Evaluation Metrics: RMSE, R², NASASCORE
+- Results: CNN-GRU reduced RMSE by 5%, improved R² by 3.4%, curtailed Score by 29% vs CNN-LSTM
+- Advantages: GRU is lighter than LSTM; few-shot learning capability; effective for intricate degradation patterns
+- Limitations: Limited to specific configurations
+- Research Gap: Generalization to other engine types
+- Future Scope: Transfer learning; multi-engine type support
+
+Paper 16: Comparative Study (2026) - "Remaining Useful Life Estimation for Turbofan Engines" (arxiv 2604.27234)
+- Published: arXiv, April 2026
+- Dataset: C-MAPSS FD001, FD003
+- Aircraft Component: Turbofan Engine
+- AI Algorithm: Ridge Regression, Polynomial Ridge, XGBoost, 1D CNN, LSTM comparison
+- Features Used: Engineered features (mean, std, last, delta, slope per sensor) + raw sensor data
+- Data Preprocessing: Piecewise RUL capping at 130, z-score normalization, sliding window (size=30), sensor selection (removed s1,s5,s10,s16,s18,s19)
+- Evaluation Metrics: RMSE, NASASCORE
+- Results: XGBoost on engineered features competitive with deep learning; LSTM outperforms CNN on temporal dependencies
+- Advantages: Controlled experimental setup; fair comparison; engineered features as strong baseline
+- Limitations: Limited to FD001/FD003
+- Research Gap: Extension to FD002/FD004; uncertainty quantification
+- Future Scope: Attention mechanisms; ensemble methods
+
+Paper 17: Sekar (2026) - "Machine learning based fault detection and classification for predictive maintenance"
+- Published: Aircraft Engineering and Aerospace Technology, 2026
+- Cited by: 4
+- Dataset: C-MAPSS
+- Aircraft Component: Gas Turbine Engine
+- AI Algorithm: XGBoost, Random Forest, Logistic Regression, KNN, SVM comparison
+- Features Used: Selected sensors, sliding window
+- Data Preprocessing: Normalization, feature selection
+- Evaluation Metrics: Accuracy, F1, RMSE
+- Results: XGBoost and RF showed good fault detection performance
+- Advantages: Comprehensive benchmarking of ML algorithms
+- Limitations: Limited to classification tasks
+- Research Gap: Regression comparison; deep learning
+- Future Scope: Hybrid classification-regression; deep learning

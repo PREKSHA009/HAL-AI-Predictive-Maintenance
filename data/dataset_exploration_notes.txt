@@ -1,0 +1,35 @@
+NASA C-MAPSS DATASET EXPLORATION FINDINGS
+==========================================
+
+DATASET OVERVIEW:
+4 sub-datasets (FD001-FD004), each with train/test splits + RUL ground truth for test.
+
+FD001: 100 train engines, 100 test engines, 1 operational condition (Sea Level), 1 fault mode (HPC Degradation)
+  - Train: 20631 rows, Test: 13096 rows
+  - RUL range: 7-145 (mean: 75.52)
+  - Constant sensors: op_setting_3, sensor_1, sensor_10, sensor_18, sensor_19
+
+FD002: 260 train engines, 259 test engines, 6 operational conditions, 1 fault mode (HPC Degradation)
+  - Train: 53759 rows, Test: 33991 rows
+  - RUL range: 6-194 (mean: 81.19)
+  - No constant sensors
+
+FD003: 100 train engines, 100 test engines, 1 operational condition, 2 fault modes (HPC + Fan Degradation)
+  - Train: 24720 rows, Test: 16596 rows
+  - RUL range: 6-145 (mean: 75.32)
+  - Constant sensors: op_setting_3, sensor_1, sensor_18, sensor_19
+
+FD004: 249 train engines, 248 test engines, 6 operational conditions, 2 fault modes (HPC + Fan Degradation)
+  - Train: 61249 rows, Test: 41214 rows
+  - RUL range: 6-195 (mean: 86.55)
+  - No constant sensors
+
+KEY FINDINGS:
+- 26 columns: 2 ID + 3 operational settings + 21 sensors
+- No missing values in any dataset
+- No duplicate rows
+- FD001/FD003: single operating condition (constant op_settings)
+- FD002/FD004: multiple operating conditions (varying op_settings)
+- Constant sensors in FD001/FD003: sensor_1, sensor_10, sensor_18, sensor_19, op_setting_3
+- Highly correlated pair in FD001: sensor_9 & sensor_14 (r=0.9632)
+- RUL must be calculated for training data: RUL = max(time_cycles per engine) - current time_cycles

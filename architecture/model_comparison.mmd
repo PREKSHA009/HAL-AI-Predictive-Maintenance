@@ -1,0 +1,66 @@
+graph TB
+    subgraph Input["Input: Windowed Sensor Data"]
+        W1["75 Features per Window<br/>15 Sensors × 5 Feature Types"]
+        W2["Window Size: 30 Cycles"]
+        W3["14,161 Training Samples<br/>3,470 Validation Samples"]
+        W1 --> W2 --> W3
+    end
+
+    subgraph RF_Model["Random Forest Regressor"]
+        RF1["200 Decision Trees"]
+        RF2["Max Depth: 20"]
+        RF3["Bootstrap Sampling"]
+        RF4["RMSE: 13.49"]
+        RF5["MAE: 10.23"]
+        RF6["R²: 0.9026"]
+        RF7["NASA Score: 10,464"]
+        RF1 --> RF2 --> RF3 --> RF4 --> RF5 --> RF6 --> RF7
+    end
+
+    subgraph XGB_Model["XGBoost Regressor"]
+        X1["300 Gradient Trees"]
+        X2["Max Depth: 6"]
+        X3["Learning Rate: 0.05"]
+        X4["Early Stopping"]
+        X5["RMSE: 13.03"]
+        X6["MAE: 10.00"]
+        X7["R²: 0.9092"]
+        X8["NASA Score: 9,619"]
+        X1 --> X2 --> X3 --> X4 --> X5 --> X6 --> X7 --> X8
+    end
+
+    subgraph SVR_Model["Support Vector Regression"]
+        S1["RBF Kernel"]
+        S2["Regularization C: 100"]
+        S3["Epsilon: 0.1"]
+        S4["20,000 Sample Subsample"]
+        S5["RMSE: 12.76"]
+        S6["MAE: 9.81"]
+        S7["R²: 0.9129"]
+        S8["NASA Score: 8,462"]
+        S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8
+    end
+
+    W3 --> RF1
+    W3 --> X1
+    W3 --> S1
+
+    subgraph Winner["Best Model"]
+        WIN["SVR wins on NASA Score<br/>Score: 8,462"]
+    end
+
+    RF7 --> WIN
+    X8 --> WIN
+    S8 --> WIN
+
+    classDef input fill:#1a3a5c,stroke:#00b4d8,color:#fff
+    classDef rf fill:#0d2137,stroke:#e74c3c,color:#fff
+    classDef xgb fill:#0d2137,stroke:#3498db,color:#fff
+    classDef svr fill:#0d2137,stroke:#2ecc71,color:#fff
+    classDef winner fill:#0a4f6e,stroke:#f1c40f,color:#fff
+
+    class W1,W2,W3 input
+    class RF1,RF2,RF3,RF4,RF5,RF6,RF7 rf
+    class X1,X2,X3,X4,X5,X6,X7,X8 xgb
+    class S1,S2,S3,S4,S5,S6,S7,S8 svr
+    class WIN winner
